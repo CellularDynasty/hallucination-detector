@@ -1,0 +1,62 @@
+[
+  {
+    "claim": "The Eiffel Tower is in Paris.",
+    "evidence": "The Eiffel Tower is located in Paris, France. It was completed in 1889 and stands 330 metres tall.",
+    "expected": "Supported"
+  },
+  {
+    "claim": "The Eiffel Tower is in London.",
+    "evidence": "The Eiffel Tower is located in Paris, France. It was completed in 1889 and stands 330 metres tall.",
+    "expected": "Contradicted"
+  },
+  {
+    "claim": "The Eiffel Tower receives over 10 million visitors every year.",
+    "evidence": "The Eiffel Tower is located in Paris, France. It was completed in 1889 and stands 330 metres tall.",
+    "expected": "Insufficient Evidence"
+  },
+  {
+    "claim": "Water boils at 100 degrees Celsius at sea level.",
+    "evidence": "Water boils at 100 degrees Celsius at standard atmospheric pressure.",
+    "expected": "Supported"
+  },
+  {
+    "claim": "Water boils at 50 degrees Celsius at sea level.",
+    "evidence": "Water boils at 100 degrees Celsius at standard atmospheric pressure.",
+    "expected": "Contradicted"
+  },
+  {
+    "claim": "The Amazon rainforest is in South America.",
+    "evidence": "The Amazon rainforest covers much of South America and produces a large amount of the world's oxygen through photosynthesis.",
+    "expected": "Supported"
+  },
+  {
+    "claim": "The Amazon rainforest is in Africa.",
+    "evidence": "The Amazon rainforest covers much of South America and produces a large amount of the world's oxygen through photosynthesis.",
+    "expected": "Contradicted"
+  },
+  {
+    "claim": "Barack Obama was the 44th President of the United States.",
+    "evidence": "Barack Obama served as the 44th President of the United States from 2009 to 2017.",
+    "expected": "Supported"
+  },
+  {
+    "claim": "Barack Obama was President of the United States in 2020.",
+    "evidence": "Barack Obama served as the 44th President of the United States from 2009 to 2017.",
+    "expected": "Contradicted"
+  },
+  {
+    "claim": "Barack Obama's favourite food is pizza.",
+    "evidence": "Barack Obama served as the 44th President of the United States from 2009 to 2017.",
+    "expected": "Insufficient Evidence"
+  },
+  {
+    "claim": "The human body has 206 bones in adulthood.",
+    "evidence": "The human body has 206 bones in adulthood.",
+    "expected": "Supported"
+  },
+  {
+    "claim": "An adult human has 500 bones.",
+    "evidence": "The human body has 206 bones in adulthood.",
+    "expected": "Contradicted"
+  }
+]
