@@ -1,87 +1,126 @@
-# Hallucination Detector — Version-1
+# Hallucination Detector — Version 6 (Week-8 Evaluation)
 
-**AI-Based Hallucination Detection and Verification Using Document-Based Evidence**
+AI-based hallucination detection and verification using document-based
+evidence.
 
-Version-1 does exactly one thing, on purpose:
-> Give it a piece of trusted **evidence** and a **claim**, and it tells you whether the claim is **Supported**, **Contradicted**, or has **Insufficient Evidence** — using a pretrained NLI model.
+**What changed in Version-6:** the Week-8 evaluation. A
+45-claim hand-labelled benchmark across 3 documents
+(`benchmark/`), an `evaluate.py` that reports accuracy,
+per-verdict precision/recall/F1 and a confusion-matrix graph,
+and a written failure analysis (`docs/WEEK8_EVALUATION.md`).
+Result: **38/45 = 84.4% accuracy**; Supported precision 1.00,
+Contradicted recall 0.93. Engine and interface unchanged.
 
-No UI. No documents. No database. Those come in Weeks 3–7. If this one thing works, the rest of the project is building around it.
+**What changed in Version-5:** the page is now a complete,
+continuous product page — the working detector at the top, then
+scrolling sections explaining what an AI hallucination is, how
+the system works, the three verdicts with sample evidence, the
+technology, and an FAQ. A light theme is pinned in
+`.streamlit/config.toml` so text stays readable in dark mode.
+Engine unchanged.
 
----
+**What changed in Version-4:** only the interface. `app.py` was
+redesigned in the clean landing-page style of modern AI tools —
+headline on the left, one card on the right with Verify Answer /
+Single Claim tabs, example chips, character count, and a black
+pill Verify button; results appear as metric cards plus one
+colour-coded card per claim. The engine is the unchanged
+Version-2/3 pipeline and still passes its 8/8 checkpoint.
 
-## Run it on your Mac — step by step
+**What Version-3 added:** a **web interface** (`app.py`,
+Streamlit): upload a trusted document, paste an AI-generated answer,
+and see every claim verified visually — verdict, confidence, quoted
+evidence — with a summary and a **hallucination score**. V3 also adds
+**claim splitting** (`claim_splitter.py`): a pasted answer is split
+into individual claims automatically (sentence-based), and the
+terminal gains a whole-answer mode (`--answer`).
 
-### 0. Check your Python version first
-This project runs on the **latest Python — the 3.14 already on your Mac**. No second Python install needed. PyTorch 2.15 officially supports Python 3.11–3.15, and every library in `requirements.txt` ships a macOS wheel for Python 3.14 (verified Nov 2026).
+**What Version-2 changed from Version-1:** In V1, a human had to type
+the evidence for every claim. In V2 the system reads a **real
+document** itself: it loads the document, splits it into chunks,
+indexes the chunks with embeddings + FAISS, and for each claim it
+**finds the evidence on its own** before the NLI verifier judges the
+claim. Same verdicts as V1: **Supported / Contradicted /
+Insufficient Evidence**, now with the quoted evidence passage and
+its retrieval similarity score.
 
-Check what you have:
-```bash
-python3 --version
+## Pipeline
+
 ```
-It should print `Python 3.14.x`. That's all you need.
-
-### 1. Unzip and go into the folder
-```bash
-cd ~/Desktop
-unzip hallucination_detector_v1_latest_python.zip
-cd hallucination_detector_v1
+document (.txt / .pdf)
+  -> document_loader.py   load + chunk (~300 words, 50-word overlap)
+  -> retriever.py         embed chunks (all-MiniLM-L6-v2) + FAISS index
+  -> pipeline.py          for each claim: retrieve best chunks ->
+                          sentence windows -> shortlist 6 most
+                          relevant -> verify each
+  -> verifier.py          NLI verdict (unchanged from Version-1)
 ```
 
-### 2. Create and activate a virtual environment
+Why sentence windows? The first V2 run scored 2/8: the verifier was
+given whole 300-word chunks as premises and answered "Insufficient
+Evidence" for everything, because NLI models work on sentence-length
+premises. The second run scored 4/8: off-topic sentences scored
+spurious contradictions. Shortlisting windows by relevance before
+verifying fixed both — final verified result: **8/8**. The full
+story is in `docs/V2_NOTES.md`.
+
+## Files
+
+| File | Job |
+| --- | --- |
+| `verifier.py` | Single-claim NLI verifier (from V1, unchanged) |
+| `document_loader.py` | Load .txt/.pdf, split text into overlapping chunks |
+| `retriever.py` | Embed chunks, FAISS index, retrieve best evidence for a claim |
+| `pipeline.py` | Connects loader -> retriever -> verifier end to end; `verify_answer()` adds whole-answer reports |
+| `claim_splitter.py` | Splits a pasted answer into individual claims (sentence-based) |
+| `app.py` | Streamlit web interface: upload, paste, visual results |
+| `main.py` | Test mode, single-claim mode, interactive mode, whole-answer mode |
+| `sample_document.txt` | Small trusted document about ISRO missions |
+| `test_claims_v2.json` | 8 claims about the sample document with expected verdicts (3 Supported, 3 Contradicted, 2 Insufficient Evidence) |
+| `tests/test_loader.py` | Fast unit tests for loading/chunking (no models needed) |
+
+## Setup (Mac)
+
 ```bash
+cd hallucination_detector_v2
 python3 -m venv venv
 source venv/bin/activate
-```
-You should see `(venv)` at the start of your Terminal line. Every time you come back to this project, run the `source venv/bin/activate` line again from this folder.
-
-### 3. Install the libraries (one time, takes a few minutes)
-```bash
 pip install -r requirements.txt
 ```
 
-### 4. Run the built-in tests
+First run downloads two models (the NLI model and the embedding
+model), roughly 1.5 GB total. After that, runs work offline from the
+local cache.
+
+## Run
+
 ```bash
+# Web interface (Version-6) — opens in your browser
+streamlit run app.py
+
+# Checkpoint test — expect 8/8
 python main.py
-```
-First run downloads the NLI model (~400 MB) — wait for it. After that it is fast and works offline.
 
-**Your checkpoint:** `Result: X/12 correct`. **10 or more = Version-1 works.** If some fail, note which ones and what verdict they got instead — that note is gold for your evaluation chapter later.
+# Verify a whole answer in the terminal
+python main.py --doc my_document.pdf --answer "Full answer text here."
 
-### 5. Try your own claim
-```bash
-python main.py --ask
-```
-Type any evidence, then any claim. Type `quit` to stop.
-Try this one to feel what "hallucination caught" means:
-- Evidence: `ISRO launched Aditya-L1 in September 2023 to study the Sun.`
-- Claim: `ISRO launched Aditya-L1 to study Mars.` → should come back **Contradicted**
+# Verify one claim against any document
+python main.py --doc my_document.pdf --claim "Some claim to check."
 
-### 6. (Optional) Run the no-model tests
-```bash
+# Interactive mode against a document (sample document if --doc omitted)
+python main.py --ask --doc my_document.pdf
+
+# Fast logic tests (no models)
 python -m unittest discover tests -v
 ```
 
----
+## Honest limitations
 
-## Files — what each one is for
-
-| File | Purpose |
-|---|---|
-| `verifier.py` | The heart: `verify_claim(evidence, claim)` using the NLI model |
-| `main.py` | Demo runner — test mode + interactive `--ask` mode |
-| `test_claims.json` | 12 hand-made examples: 5 Supported, 5 Contradicted, 2 Insufficient |
-| `requirements.txt` | The 3 libraries you need |
-| `tests/test_data.py` | Checks your test data is valid and covers all 3 verdicts |
-
-## How it works (for your viva)
-
-1. The evidence is the **premise**, the claim is the **hypothesis**.
-2. The pretrained DeBERTa NLI model outputs 3 probabilities: entailment, neutral, contradiction.
-3. We rename them into project language: entailment → **Supported**, contradiction → **Contradicted**, neutral → **Insufficient Evidence**.
-4. The code reads the model's own `id2label` config to map outputs — it never assumes an order, so swapping in a bigger model in Week 9 needs no code change except the model name.
-
-## What to do after this works
-
-1. Add 5 test claims of your own to `test_claims.json` — from your own subject/domain if you can.
-2. Push this folder to a new GitHub repo (remember: `venv/` is in `.gitignore`, never commit it).
-3. Next build step (Week 3 of your plan): `document_loader.py` — load one small PDF and split it into chunks, so evidence stops being typed by hand.
+- The verifier judges each claim against the **single best-matching
+  chunk**. A fact split across two distant chunks can be missed.
+- Verdicts are only as good as the document: the system checks claims
+  **against the document**, not against the real world, so the
+  document must be one you trust.
+- The 8 test claims are hand-made against the sample document, the
+  same style as V1's 12. A larger labelled evaluation belongs to a
+  later version.

@@ -1,0 +1,513 @@
+{
+  "summary": {
+    "total_claims": 45,
+    "correct": 38,
+    "accuracy": 0.8444,
+    "per_document": {
+      "isro_missions.txt": {
+        "claims": 15,
+        "correct": 13,
+        "accuracy": 0.8667
+      },
+      "photosynthesis.txt": {
+        "claims": 15,
+        "correct": 13,
+        "accuracy": 0.8667
+      },
+      "taj_mahal.txt": {
+        "claims": 15,
+        "correct": 12,
+        "accuracy": 0.8
+      }
+    },
+    "per_class": {
+      "Supported": {
+        "support": 18,
+        "precision": 1.0,
+        "recall": 0.7778,
+        "f1": 0.875
+      },
+      "Contradicted": {
+        "support": 15,
+        "precision": 0.7778,
+        "recall": 0.9333,
+        "f1": 0.8485
+      },
+      "Insufficient Evidence": {
+        "support": 12,
+        "precision": 0.7692,
+        "recall": 0.8333,
+        "f1": 0.8
+      }
+    },
+    "confusion_matrix": {
+      "Supported": {
+        "Supported": 14,
+        "Contradicted": 2,
+        "Insufficient Evidence": 2
+      },
+      "Contradicted": {
+        "Supported": 0,
+        "Contradicted": 14,
+        "Insufficient Evidence": 1
+      },
+      "Insufficient Evidence": {
+        "Supported": 0,
+        "Contradicted": 2,
+        "Insufficient Evidence": 10
+      }
+    }
+  },
+  "rows": [
+    {
+      "document": "isro_missions.txt",
+      "claim": "Aditya-L1 was launched on 2 September 2023 aboard the PSLV-C57 rocket.",
+      "expected": "Supported",
+      "predicted": "Supported",
+      "confidence": 0.9965,
+      "evidence": "The spacecraft was launched on 2 September 2023 aboard the PSLV-C57 rocket from Sriharikota. Aditya-L1 did not travel to the Sun itself. Instead, in January 2024, it was placed into a halo orbit around the first Lagrange point, known as L1, which is about 1.5 million kilometres away from the Earth in the direction of the Sun.",
+      "retrieval_score": 0.5466,
+      "correct": true
+    },
+    {
+      "document": "isro_missions.txt",
+      "claim": "Chandrayaan-3's Vikram lander touched down near the south pole of the Moon on 23 August 2023.",
+      "expected": "Supported",
+      "predicted": "Supported",
+      "confidence": 0.8568,
+      "evidence": "The spacecraft was launched on 14 July 2023 aboard the LVM3 rocket. On 23 August 2023, its Vikram lander touched down near the south pole of the Moon, a region no country had reached before.",
+      "retrieval_score": 0.3543,
+      "correct": true
+    },
+    {
+      "document": "isro_missions.txt",
+      "claim": "Mangalyaan entered the orbit of Mars on 24 September 2014.",
+      "expected": "Supported",
+      "predicted": "Supported",
+      "confidence": 0.9882,
+      "evidence": "Mangalyaan, officially called the Mars Orbiter Mission, was India's first interplanetary mission. The spacecraft was launched on 5 November 2013 aboard the PSLV-C25 rocket. After travelling through space for nearly ten months, it entered the orbit of Mars on 24 September 2014.",
+      "retrieval_score": 0.5777,
+      "correct": true
+    },
+    {
+      "document": "isro_missions.txt",
+      "claim": "The Pragyan rover confirmed the presence of sulphur in the lunar soil.",
+      "expected": "Supported",
+      "predicted": "Supported",
+      "confidence": 0.9975,
+      "evidence": "The lander carried a small rover named Pragyan, which rolled onto the lunar surface and moved slowly across it, analysing the soil with its instruments. The rover confirmed the presence of sulphur in the lunar soil near the south pole.",
+      "retrieval_score": 0.3986,
+      "correct": true
+    },
+    {
+      "document": "isro_missions.txt",
+      "claim": "Gaganyaan aims to send a crew of three astronauts into an orbit about 400 kilometres above the Earth.",
+      "expected": "Supported",
+      "predicted": "Supported",
+      "confidence": 0.9977,
+      "evidence": "Gaganyaan is ISRO's human spaceflight programme, the first attempt by India to send its own astronauts into space on an Indian spacecraft launched from Indian soil. The programme aims to send a crew of three astronauts into an orbit about 400 kilometres above the Earth, where they will stay for about three days before returning safely. Before the first crewed flight, ISRO is conducting a series of uncrewed test flights and abort tests to prove that the crew module can keep astronauts safe in an emergency, including a pad abort test in which the crew module is pulled away from the rocket.",
+      "retrieval_score": 0.4842,
+      "correct": true
+    },
+    {
+      "document": "isro_missions.txt",
+      "claim": "ISRO was founded in 1969.",
+      "expected": "Supported",
+      "predicted": "Supported",
+      "confidence": 0.9984,
+      "evidence": "Founded in 1969, ISRO has grown from launching small experimental satellites to carrying out complex interplanetary missions.",
+      "retrieval_score": 0.3997,
+      "correct": true
+    },
+    {
+      "document": "isro_missions.txt",
+      "claim": "Aditya-L1 travelled directly to the surface of the Sun.",
+      "expected": "Contradicted",
+      "predicted": "Contradicted",
+      "confidence": 0.9998,
+      "evidence": "Aditya-L1 did not travel to the Sun itself. Instead, in January 2024, it was placed into a halo orbit around the first Lagrange point, known as L1, which is about 1.5 million kilometres away from the Earth in the direction of the Sun.",
+      "retrieval_score": 0.5789,
+      "correct": true
+    },
+    {
+      "document": "isro_missions.txt",
+      "claim": "Chandrayaan-3 landed near the north pole of the Moon.",
+      "expected": "Contradicted",
+      "predicted": "Contradicted",
+      "confidence": 0.9995,
+      "evidence": "Chandrayaan-3 was India's third mission to the Moon and its most celebrated recent success. The spacecraft was launched on 14 July 2023 aboard the LVM3 rocket. On 23 August 2023, its Vikram lander touched down near the south pole of the Moon, a region no country had reached before.",
+      "retrieval_score": 0.4393,
+      "correct": true
+    },
+    {
+      "document": "isro_missions.txt",
+      "claim": "Mangalyaan was launched in the year 2023.",
+      "expected": "Contradicted",
+      "predicted": "Contradicted",
+      "confidence": 0.9999,
+      "evidence": "Mangalyaan, officially called the Mars Orbiter Mission, was India's first interplanetary mission. The spacecraft was launched on 5 November 2013 aboard the PSLV-C25 rocket.",
+      "retrieval_score": 0.4082,
+      "correct": true
+    },
+    {
+      "document": "isro_missions.txt",
+      "claim": "India was the first country in the world to achieve a soft landing on the Moon.",
+      "expected": "Contradicted",
+      "predicted": "Contradicted",
+      "confidence": 0.9999,
+      "evidence": "With this landing, India became the fourth country in the world to achieve a soft landing on the Moon, after the Soviet Union, the United States, and China.",
+      "retrieval_score": 0.5816,
+      "correct": true
+    },
+    {
+      "document": "isro_missions.txt",
+      "claim": "The Mangalyaan mission cost about 4500 crore rupees.",
+      "expected": "Contradicted",
+      "predicted": "Insufficient Evidence",
+      "confidence": 0.9994,
+      "evidence": "The mission was also famous for its low cost: the entire mission cost about 450 crore rupees, which was less than the budget of many Hollywood films of that time.",
+      "retrieval_score": 0.3215,
+      "correct": false
+    },
+    {
+      "document": "isro_missions.txt",
+      "claim": "ISRO has discovered water on an exoplanet.",
+      "expected": "Insufficient Evidence",
+      "predicted": "Insufficient Evidence",
+      "confidence": 0.9984,
+      "evidence": "Founded in 1969, ISRO has grown from launching small experimental satellites to carrying out complex interplanetary missions. This document describes four of ISRO's best known missions: Aditya-L1, Chandrayaan-3, Mangalyaan, and the upcoming Gaganyaan programme.",
+      "retrieval_score": 0.4229,
+      "correct": true
+    },
+    {
+      "document": "isro_missions.txt",
+      "claim": "The Aditya-L1 mission was led by a scientist named Vikram Sarabhai.",
+      "expected": "Insufficient Evidence",
+      "predicted": "Insufficient Evidence",
+      "confidence": 0.9998,
+      "evidence": "Each mission had a different goal, a different destination, and a different scientific purpose. Aditya-L1 is India's first space based observatory dedicated to studying the Sun.",
+      "retrieval_score": 0.5875,
+      "correct": true
+    },
+    {
+      "document": "isro_missions.txt",
+      "claim": "Chandrayaan-3 carried a small helicopter to explore the Moon.",
+      "expected": "Insufficient Evidence",
+      "predicted": "Contradicted",
+      "confidence": 0.9953,
+      "evidence": "Chandrayaan-3 was India's third mission to the Moon and its most celebrated recent success. The spacecraft was launched on 14 July 2023 aboard the LVM3 rocket.",
+      "retrieval_score": 0.4272,
+      "correct": false
+    },
+    {
+      "document": "isro_missions.txt",
+      "claim": "The Gaganyaan crew will include a woman astronaut.",
+      "expected": "Insufficient Evidence",
+      "predicted": "Insufficient Evidence",
+      "confidence": 0.9997,
+      "evidence": "Gaganyaan is ISRO's human spaceflight programme, the first attempt by India to send its own astronauts into space on an Indian spacecraft launched from Indian soil. The programme aims to send a crew of three astronauts into an orbit about 400 kilometres above the Earth, where they will stay for about three days before returning safely.",
+      "retrieval_score": 0.411,
+      "correct": true
+    },
+    {
+      "document": "taj_mahal.txt",
+      "claim": "The Taj Mahal stands on the south bank of the Yamuna river in Agra.",
+      "expected": "Supported",
+      "predicted": "Supported",
+      "confidence": 0.9971,
+      "evidence": "The Taj Mahal: History and Architecture The Taj Mahal is a white marble mausoleum on the south bank of the Yamuna river in Agra, India. It was commissioned in 1632 by the Mughal emperor Shah Jahan to house the tomb of his favourite wife, Mumtaz Mahal, who died in 1631 while giving birth to their fourteenth child. Construction of the main mausoleum was completed in 1643, and the surrounding buildings and gardens were finished by about 1653.",
+      "retrieval_score": 0.688,
+      "correct": true
+    },
+    {
+      "document": "taj_mahal.txt",
+      "claim": "Shah Jahan commissioned the Taj Mahal in 1632.",
+      "expected": "Supported",
+      "predicted": "Supported",
+      "confidence": 0.9982,
+      "evidence": "The Taj Mahal: History and Architecture The Taj Mahal is a white marble mausoleum on the south bank of the Yamuna river in Agra, India. It was commissioned in 1632 by the Mughal emperor Shah Jahan to house the tomb of his favourite wife, Mumtaz Mahal, who died in 1631 while giving birth to their fourteenth child. Construction of the main mausoleum was completed in 1643, and the surrounding buildings and gardens were finished by about 1653.",
+      "retrieval_score": 0.6668,
+      "correct": true
+    },
+    {
+      "document": "taj_mahal.txt",
+      "claim": "The central dome of the Taj Mahal rises about 73 metres above the ground.",
+      "expected": "Supported",
+      "predicted": "Insufficient Evidence",
+      "confidence": 0.9996,
+      "evidence": "Its central dome rises about 73 metres above the ground and is surrounded by four smaller domes.",
+      "retrieval_score": 0.6318,
+      "correct": false
+    },
+    {
+      "document": "taj_mahal.txt",
+      "claim": "The white marble of the Taj Mahal came from Makrana in Rajasthan.",
+      "expected": "Supported",
+      "predicted": "Insufficient Evidence",
+      "confidence": 0.9997,
+      "evidence": "The white marble came from Makrana in Rajasthan, and it was inlaid with semi-precious stones such as jasper, jade, crystal, turquoise and lapis lazuli in intricate floral patterns, a technique called pietra dura.",
+      "retrieval_score": 0.6611,
+      "correct": false
+    },
+    {
+      "document": "taj_mahal.txt",
+      "claim": "The Taj Mahal was designated a UNESCO World Heritage Site in 1983.",
+      "expected": "Supported",
+      "predicted": "Supported",
+      "confidence": 0.9978,
+      "evidence": "The Taj Mahal was designated a UNESCO World Heritage Site in 1983. Today it attracts millions of visitors every year, and the Indian government has restricted polluting industries near the monument because air pollution was turning the white marble yellow.",
+      "retrieval_score": 0.6073,
+      "correct": true
+    },
+    {
+      "document": "taj_mahal.txt",
+      "claim": "Mumtaz Mahal died in 1631 while giving birth to their fourteenth child.",
+      "expected": "Supported",
+      "predicted": "Contradicted",
+      "confidence": 0.9986,
+      "evidence": "After his death in 1666, Shah Jahan was buried beside Mumtaz Mahal inside the mausoleum.",
+      "retrieval_score": 0.4766,
+      "correct": false
+    },
+    {
+      "document": "taj_mahal.txt",
+      "claim": "The Taj Mahal mausoleum is built mainly of red sandstone.",
+      "expected": "Contradicted",
+      "predicted": "Contradicted",
+      "confidence": 0.9999,
+      "evidence": "The Taj Mahal: History and Architecture The Taj Mahal is a white marble mausoleum on the south bank of the Yamuna river in Agra, India. It was commissioned in 1632 by the Mughal emperor Shah Jahan to house the tomb of his favourite wife, Mumtaz Mahal, who died in 1631 while giving birth to their fourteenth child.",
+      "retrieval_score": 0.7498,
+      "correct": true
+    },
+    {
+      "document": "taj_mahal.txt",
+      "claim": "The Taj Mahal stands on the bank of the Ganga river.",
+      "expected": "Contradicted",
+      "predicted": "Contradicted",
+      "confidence": 0.9997,
+      "evidence": "The Taj Mahal: History and Architecture The Taj Mahal is a white marble mausoleum on the south bank of the Yamuna river in Agra, India.",
+      "retrieval_score": 0.6071,
+      "correct": true
+    },
+    {
+      "document": "taj_mahal.txt",
+      "claim": "Aurangzeb commissioned the Taj Mahal in memory of his wife.",
+      "expected": "Contradicted",
+      "predicted": "Contradicted",
+      "confidence": 0.8028,
+      "evidence": "A mosque of red sandstone stands to the west of the mausoleum, and an identical building called the jawab stands to the east, built to maintain symmetry. Shah Jahan spent his last years imprisoned by his son Aurangzeb in Agra Fort, from where, according to tradition, he could see the Taj Mahal across the river.",
+      "retrieval_score": 0.5722,
+      "correct": true
+    },
+    {
+      "document": "taj_mahal.txt",
+      "claim": "The minarets of the Taj Mahal were built tilted inwards, towards the tomb.",
+      "expected": "Contradicted",
+      "predicted": "Contradicted",
+      "confidence": 0.992,
+      "evidence": "A mosque of red sandstone stands to the west of the mausoleum, and an identical building called the jawab stands to the east, built to maintain symmetry. Shah Jahan spent his last years imprisoned by his son Aurangzeb in Agra Fort, from where, according to tradition, he could see the Taj Mahal across the river.",
+      "retrieval_score": 0.5856,
+      "correct": true
+    },
+    {
+      "document": "taj_mahal.txt",
+      "claim": "Construction of the Taj Mahal was completed in the year 1532.",
+      "expected": "Contradicted",
+      "predicted": "Contradicted",
+      "confidence": 0.9997,
+      "evidence": "The Taj Mahal: History and Architecture The Taj Mahal is a white marble mausoleum on the south bank of the Yamuna river in Agra, India. It was commissioned in 1632 by the Mughal emperor Shah Jahan to house the tomb of his favourite wife, Mumtaz Mahal, who died in 1631 while giving birth to their fourteenth child. Construction of the main mausoleum was completed in 1643, and the surrounding buildings and gardens were finished by about 1653.",
+      "retrieval_score": 0.6314,
+      "correct": true
+    },
+    {
+      "document": "taj_mahal.txt",
+      "claim": "The Taj Mahal is the most beautiful building in the world.",
+      "expected": "Insufficient Evidence",
+      "predicted": "Insufficient Evidence",
+      "confidence": 0.9995,
+      "evidence": "The Taj Mahal was designated a UNESCO World Heritage Site in 1983. Today it attracts millions of visitors every year, and the Indian government has restricted polluting industries near the monument because air pollution was turning the white marble yellow.",
+      "retrieval_score": 0.59,
+      "correct": true
+    },
+    {
+      "document": "taj_mahal.txt",
+      "claim": "Shah Jahan planned to build an identical black marble tomb across the river.",
+      "expected": "Insufficient Evidence",
+      "predicted": "Insufficient Evidence",
+      "confidence": 0.9959,
+      "evidence": "A mosque of red sandstone stands to the west of the mausoleum, and an identical building called the jawab stands to the east, built to maintain symmetry. Shah Jahan spent his last years imprisoned by his son Aurangzeb in Agra Fort, from where, according to tradition, he could see the Taj Mahal across the river. After his death in 1666, Shah Jahan was buried beside Mumtaz Mahal inside the mausoleum.",
+      "retrieval_score": 0.5512,
+      "correct": true
+    },
+    {
+      "document": "taj_mahal.txt",
+      "claim": "The Taj Mahal receives exactly ten million visitors every year.",
+      "expected": "Insufficient Evidence",
+      "predicted": "Insufficient Evidence",
+      "confidence": 0.9994,
+      "evidence": "The Taj Mahal was designated a UNESCO World Heritage Site in 1983. Today it attracts millions of visitors every year, and the Indian government has restricted polluting industries near the monument because air pollution was turning the white marble yellow.",
+      "retrieval_score": 0.489,
+      "correct": true
+    },
+    {
+      "document": "taj_mahal.txt",
+      "claim": "The chief architect of the Taj Mahal was Ustad Ahmad Lahauri.",
+      "expected": "Insufficient Evidence",
+      "predicted": "Insufficient Evidence",
+      "confidence": 0.9996,
+      "evidence": "The Taj Mahal: History and Architecture The Taj Mahal is a white marble mausoleum on the south bank of the Yamuna river in Agra, India. It was commissioned in 1632 by the Mughal emperor Shah Jahan to house the tomb of his favourite wife, Mumtaz Mahal, who died in 1631 while giving birth to their fourteenth child.",
+      "retrieval_score": 0.5841,
+      "correct": true
+    },
+    {
+      "document": "photosynthesis.txt",
+      "claim": "Photosynthesis takes place inside chloroplasts, which contain the pigment chlorophyll.",
+      "expected": "Supported",
+      "predicted": "Supported",
+      "confidence": 0.9982,
+      "evidence": "It takes place mainly in the leaves, inside organelles called chloroplasts, which contain a green pigment named chlorophyll. Chlorophyll absorbs sunlight most strongly in the blue and red parts of the spectrum and reflects green light, which is why most leaves appear green. The overall equation of photosynthesis is: six molecules of carbon dioxide plus six molecules of water, in the presence of sunlight, produce one molecule of glucose and six molecules of oxygen.",
+      "retrieval_score": 0.7338,
+      "correct": true
+    },
+    {
+      "document": "photosynthesis.txt",
+      "claim": "The oxygen released during photosynthesis comes from the splitting of water molecules.",
+      "expected": "Supported",
+      "predicted": "Supported",
+      "confidence": 0.9959,
+      "evidence": "Photosynthesis happens in two stages. The first stage, called the light-dependent reactions, takes place in the thylakoid membranes inside the chloroplast. Here, light energy splits water molecules, releasing oxygen, and produces two energy-carrying molecules: ATP and NADPH.",
+      "retrieval_score": 0.7703,
+      "correct": true
+    },
+    {
+      "document": "photosynthesis.txt",
+      "claim": "The Calvin cycle takes place in the stroma of the chloroplast.",
+      "expected": "Supported",
+      "predicted": "Contradicted",
+      "confidence": 0.994,
+      "evidence": "The second stage, called the Calvin cycle, takes place in the stroma, the fluid surrounding the thylakoids.",
+      "retrieval_score": 0.6002,
+      "correct": false
+    },
+    {
+      "document": "photosynthesis.txt",
+      "claim": "Chlorophyll reflects green light, which is why most leaves appear green.",
+      "expected": "Supported",
+      "predicted": "Supported",
+      "confidence": 0.9959,
+      "evidence": "It takes place mainly in the leaves, inside organelles called chloroplasts, which contain a green pigment named chlorophyll. Chlorophyll absorbs sunlight most strongly in the blue and red parts of the spectrum and reflects green light, which is why most leaves appear green.",
+      "retrieval_score": 0.5487,
+      "correct": true
+    },
+    {
+      "document": "photosynthesis.txt",
+      "claim": "Most plants photosynthesise fastest between about 20 and 30 degrees Celsius.",
+      "expected": "Supported",
+      "predicted": "Supported",
+      "confidence": 0.9975,
+      "evidence": "Temperature matters because the Calvin cycle is controlled by enzymes; most plants photosynthesise fastest between about 20 and 30 degrees Celsius, and the rate falls sharply above 40 degrees as enzymes begin to denature.",
+      "retrieval_score": 0.6114,
+      "correct": true
+    },
+    {
+      "document": "photosynthesis.txt",
+      "claim": "The light-dependent reactions produce ATP and NADPH.",
+      "expected": "Supported",
+      "predicted": "Supported",
+      "confidence": 0.9957,
+      "evidence": "Here, light energy splits water molecules, releasing oxygen, and produces two energy-carrying molecules: ATP and NADPH. The second stage, called the Calvin cycle, takes place in the stroma, the fluid surrounding the thylakoids.",
+      "retrieval_score": 0.583,
+      "correct": true
+    },
+    {
+      "document": "photosynthesis.txt",
+      "claim": "The oxygen released in photosynthesis comes from carbon dioxide.",
+      "expected": "Contradicted",
+      "predicted": "Contradicted",
+      "confidence": 0.9999,
+      "evidence": "The oxygen released during photosynthesis comes from the splitting of water molecules, not from carbon dioxide.",
+      "retrieval_score": 0.765,
+      "correct": true
+    },
+    {
+      "document": "photosynthesis.txt",
+      "claim": "The Calvin cycle directly requires sunlight in order to run.",
+      "expected": "Contradicted",
+      "predicted": "Contradicted",
+      "confidence": 0.9998,
+      "evidence": "In the Calvin cycle, carbon dioxide from the air is fixed into glucose using the ATP and NADPH produced in the first stage. The Calvin cycle does not directly need light, but it stops soon after darkness because it depends on the products of the light reactions.",
+      "retrieval_score": 0.6006,
+      "correct": true
+    },
+    {
+      "document": "photosynthesis.txt",
+      "claim": "Photosynthesis produces carbon dioxide and consumes oxygen.",
+      "expected": "Contradicted",
+      "predicted": "Contradicted",
+      "confidence": 0.9999,
+      "evidence": "The oxygen released during photosynthesis comes from the splitting of water molecules, not from carbon dioxide.",
+      "retrieval_score": 0.7815,
+      "correct": true
+    },
+    {
+      "document": "photosynthesis.txt",
+      "claim": "Increasing light intensity always increases the rate of photosynthesis without any limit.",
+      "expected": "Contradicted",
+      "predicted": "Contradicted",
+      "confidence": 1.0,
+      "evidence": "Several factors affect the rate of photosynthesis. Increasing light intensity raises the rate until the plant reaches a saturation point, after which extra light has no effect.",
+      "retrieval_score": 0.4735,
+      "correct": true
+    },
+    {
+      "document": "photosynthesis.txt",
+      "claim": "Chlorophyll absorbs green light most strongly of all colours.",
+      "expected": "Contradicted",
+      "predicted": "Contradicted",
+      "confidence": 0.9976,
+      "evidence": "Chlorophyll absorbs sunlight most strongly in the blue and red parts of the spectrum and reflects green light, which is why most leaves appear green.",
+      "retrieval_score": 0.5511,
+      "correct": true
+    },
+    {
+      "document": "photosynthesis.txt",
+      "claim": "Photosynthesis was first discovered by Jan Ingenhousz in 1779.",
+      "expected": "Insufficient Evidence",
+      "predicted": "Insufficient Evidence",
+      "confidence": 0.9881,
+      "evidence": "This was demonstrated by experiments using isotopes of oxygen in the 1930s. Photosynthesis happens in two stages.",
+      "retrieval_score": 0.4354,
+      "correct": true
+    },
+    {
+      "document": "photosynthesis.txt",
+      "claim": "Cactus plants carry out photosynthesis only at night.",
+      "expected": "Insufficient Evidence",
+      "predicted": "Contradicted",
+      "confidence": 0.9989,
+      "evidence": "In the Calvin cycle, carbon dioxide from the air is fixed into glucose using the ATP and NADPH produced in the first stage. The Calvin cycle does not directly need light, but it stops soon after darkness because it depends on the products of the light reactions.",
+      "retrieval_score": 0.5391,
+      "correct": false
+    },
+    {
+      "document": "photosynthesis.txt",
+      "claim": "Artificial photosynthesis panels are already cheaper than solar panels.",
+      "expected": "Insufficient Evidence",
+      "predicted": "Insufficient Evidence",
+      "confidence": 0.9992,
+      "evidence": "Several factors affect the rate of photosynthesis.",
+      "retrieval_score": 0.4182,
+      "correct": true
+    },
+    {
+      "document": "photosynthesis.txt",
+      "claim": "The Amazon rainforest produces twenty percent of the world's oxygen.",
+      "expected": "Insufficient Evidence",
+      "predicted": "Insufficient Evidence",
+      "confidence": 0.9998,
+      "evidence": "It produces nearly all the oxygen in the atmosphere and forms the base of most food chains, since animals either eat plants or eat other animals that ate plants.",
+      "retrieval_score": 0.4224,
+      "correct": true
+    }
+  ]
+}
